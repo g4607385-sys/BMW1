@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Uzbekistan | Sheer Driving Pleasure</title>
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <!-- BMW SVG Logo -->
+                <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#0B0D10" stroke="#E2E8F0" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="32" fill="#FFFFFF" stroke="#0B0D10" stroke-width="2"/>
+                    <path d="M50 18A32 32 0 0 1 82 50H50V18Z" fill="#0066B1"/>
+                    <path d="M50 82A32 32 0 0 1 18 50H50V82Z" fill="#0066B1"/>
+                    <line x1="50" y1="18" x2="50" y2="82" stroke="#0B0D10" stroke-width="2"/>
+                    <line x1="18" y1="50" x2="82" y2="50" stroke="#0B0D10" stroke-width="2"/>
+                    <text x="50" y="13" fill="#FFFFFF" font-size="9" font-weight="bold" font-family="Montserrat, sans-serif" text-anchor="middle" letter-spacing="2">BMW</text>
+                </svg>
+                <span>BMW <small>SHOWROOM</small></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Bosh sahifa</a>
+                <a href="#cars" class="nav-link">Avtomobillar</a>
+                <a href="#about" class="nav-link">Biz haqimizda</a>
+                <a href="#services" class="nav-link">Xizmatlar</a>
+                <a href="#contact" class="nav-link">Aloqa</a>
+                <button class="btn btn-primary mobile-reg-btn" id="openRegModalMobile">Ro‘yxatdan o‘tish</button>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="openRegModal">Ro‘yxatdan o‘tish</button>
+                <button class="hamburger" id="hamburger" aria-label="Menyuni ochish">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge fade-in-up">RASMIY AVTOSALON 2026</div>
+            <h1 class="hero-title fade-in-up delay-1">BMW — <span>Sheer Driving Pleasure</span></h1>
+            <p class="hero-subtitle fade-in-up delay-2">
+                Mukammal muhandislik, mislsiz dinamika va kelajak texnologiyalari uyg‘unligi. O‘zingizga mos BMW modelini kashf eting.
+            </p>
+            <div class="hero-buttons fade-in-up delay-3">
+                <a href="#cars" class="btn btn-primary btn-lg">Avtomobillarni ko‘rish</a>
+                <a href="#about" class="btn btn-glass btn-lg">Batafsil tanishish</a>
+            </div>
+            <div class="hero-stats fade-in-up delay-4">
+                <div class="stat-item">
+                    <h3>36+</h3>
+                    <p>Original Modellar</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Rasmiy Kafolat</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2.8s</h3>
+                    <p>0-100 km/soat (M-Series)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Catalog Section -->
+    <section class="cars-section" id="cars">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">AVTOPARK</span>
+                <h2 class="section-title">BMW Modellar Qatori</h2>
+                <p class="section-desc">Sport kupelardan tortib hashamatli krossoverlar va innovatsion elektromobillargacha.</p>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filter-bar glass-panel">
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Model nomini qidiring (masalan: M5, X7, i7)...">
+                </div>
+
+                <div class="filter-controls">
+                    <select id="categoryFilter" aria-label="Kategoriya bo'yicha filter">
+                        <option value="all">Barcha kategoriyalar</option>
+                        <option value="M-Series">BMW M-Series (Sport)</option>
+                        <option value="X-Series">BMW X-Series (Krossover)</option>
+                        <option value="i-Series">BMW i-Series (Elektro)</option>
+                        <option value="Sedan">Sedan & Kupe</option>
+                    </select>
+
+                    <select id="seriesFilter" aria-label="Model seriyasi bo'yicha filter">
+                        <option value="all">Barcha modellar</option>
+                        <option value="M">M modellari</option>
+                        <option value="X">X modellari</option>
+                        <option value="i">i modellari</option>
+                        <option value="3/4/5">3, 4, 5 seriyalar</option>
+                        <option value="7/8/Z">7, 8, Z4 seriyalar</option>
+                    </select>
+
+                    <select id="sortFilter" aria-label="Narx bo'yicha saralash">
+                        <option value="default">Saralash: Standart</option>
+                        <option value="price-asc">Narx: Arzondan qimmatga</option>
+                        <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                        <option value="year-desc">Yili: Eng yangilari</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <span id="resultsCount">36 ta avtomobil ko‘rsatilmoqda</span>
+                <button id="resetFilters" class="reset-btn">Filtrlarni tozalash</button>
+            </div>
+
+            <!-- Cars Grid -->
+            <div class="cars-grid" id="carsGrid">
+                <!-- JavaScript orqali dinamik tarzda to'ldiriladi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About BMW Section -->
+    <section class="about-section" id="about">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85" alt="BMW Showroom Design" loading="lazy">
+                <div class="experience-badge">
+                    <span class="years">100+</span>
+                    <span class="text">Yillik Muhandislik Tajribasi</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-tag">BIZ HAQIMIZDA</span>
+                <h2 class="section-title">Kelajak Harakatini Bugun Yarating</h2>
+                <p>
+                    Bayerische Motoren Werke (BMW) — bu shunchaki avtomobil emas, balki haydovchi va yo‘l o‘rtasidagi mukammal uyg‘unlik falsafasi. Bizning rasmiy avtosalonimiz eng so‘nggi BMW modellarini to‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan yetkazib beradi.
+                </p>
+                <p>
+                    Har bir avtomobil yuqori sifat nazoratidan o‘tgan bo‘lib, sizga xavfsizlik, dinamika va tengsiz komfortni kafolatlaydi.
+                </p>
+                <div class="about-features">
+                    <div class="a-feat">
+                        <div class="m-stripes">
+                            <span class="s-blue"></span>
+                            <span class="s-darkblue"></span>
+                            <span class="s-red"></span>
+                        </div>
+                        <div>
+                            <h4>BMW M Performance</h4>
+                            <p>Poyga treklaridan ilhomlangan ekstremal quvvat.</p>
+                        </div>
+                    </div>
+                    <div class="a-feat">
+                        <div class="m-stripes">
+                            <span class="s-blue"></span>
+                            <span class="s-darkblue"></span>
+                            <span class="s-red"></span>
+                        </div>
+                        <div>
+                            <h4>BMW i Electric</h4>
+                            <p>Nol emissiya va maksimal tezkorlikka ega elektr kelajak.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Advantages Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">AFZALLIKLAR VA XIZMATLAR</span>
+                <h2 class="section-title">Nega Aynan BMW Showroom?</h2>
+                <p class="section-desc">Mijozlarimizga jahon standartlari darajasidagi xizmat ko‘rsatishni taklif etamiz.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass-panel">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Rasmiy Kafolat</h3>
+                    <p>Barcha yangi BMW avtomobillari uchun 4 yil yoki 200,000 km rasmiy zavod kafolati taqdim etiladi.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Tezkor Test-Drayv</h3>
+                    <p>Xarid qilishdan oldin o‘zingiz tanlagan BMW modelini shahar va trassa sharoitida sinab ko‘ring.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Qulay Lizing va Kredit</h3>
+                    <p>Boshlang‘ich 20% to‘lov bilan 5 yilgacha qulay muddatli to‘lov va lizing dasturlari mavjud.</p>
+                </div>
+
+                <div class="service-card glass-panel">
+                    <div class="service-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <h3>Original Servis Markazi</h3>
+                    <p>Germaniyada malaka oshirgan mutaxassislar va 100% original ehtiyot qismlar bilan texnik xizmat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">MIJOZLAR FIKRLARI</span>
+                <h2 class="section-title">BMW Egalarining Taassurotlari</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p>"BMW M5 Competition xarid qildim. Avtosalon xodimlarining professional yondashuvi va avtomobilning sifati meni hayratda qoldirdi. Haqiqiy zavq!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">JA</div>
+                        <div>
+                            <h4>Jamshid Alimov</h4>
+                            <span>BMW M5 egasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p>"Oilamiz uchun BMW X7 tanladik. Keng salon, yumshoq yurish va eng zamonaviy xavfsizlik tizimlari. Barchaga ushbu avtosalonni tavsiya qilaman."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">SK</div>
+                        <div>
+                            <h4>Sardor Karimov</h4>
+                            <span>BMW X7 egasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card glass-panel">
+                    <div class="stars">★★★★★</div>
+                    <p>"BMW i4 M50 elektromobilini oldim. Bir quvvatlashda uzoq masofa bosishi va dinamikasi aql bovar qilmaydigan darajada zo‘r!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">MR</div>
+                        <div>
+                            <h4>Malika Rahimova</h4>
+                            <span>BMW i4 egasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="48" fill="#0B0D10" stroke="#E2E8F0" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="32" fill="#FFFFFF" stroke="#0B0D10" stroke-width="2"/>
+                        <path d="M50 18A32 32 0 0 1 82 50H50V18Z" fill="#0066B1"/>
+                        <path d="M50 82A32 32 0 0 1 18 50H50V82Z" fill="#0066B1"/>
+                    </svg>
+                    <span>BMW <small>SHOWROOM</small></span>
+                </a>
+                <p>O‘zbekistondagi rasmiy BMW avtomobillari ko‘rgazma va savdo markazi. Sheer Driving Pleasure.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+                    <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Tezkor Havolalar</h4>
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#cars">Avtomobillar katalogi</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Mashhur Modellar</h4>
+                <ul>
+                    <li><a href="#cars" onclick="quickFilter('M')">BMW M-Series</a></li>
+                    <li><a href="#cars" onclick="quickFilter('X')">BMW X-Series</a></li>
+                    <li><a href="#cars" onclick="quickFilter('i')">BMW i-Series</a></li>
+                    <li><a href="#cars" onclick="quickFilter('7/8/Z')">BMW 7 & 8 Series</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Aloqa Ma’lumotlari</h4>
+                <p><strong>Manzil:</strong> Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</p>
+                <p><strong>Telefon:</strong> +998 (71) 200-00-77</p>
+                <p><strong>Email:</strong> info@bmw-showroom.uz</p>
+                <p><strong>Ish vaqti:</strong> Dush - Yak: 09:00 - 21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BMW Showroom Uzbekistan. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Ro'yxatdan o'tish (Registration Modal) -->
+    <div class="modal-backdrop" id="regModal">
+        <div class="modal-box glass-panel">
+            <button class="modal-close" data-close="regModal">&times;</button>
+            <div class="modal-header">
+                <span class="section-tag">SHAXSIY KABINET</span>
+                <h3>Ro‘yxatdan o‘tish</h3>
+                <p>Maxsus takliflar va test-drayvlarga yozilish uchun ro‘yxatdan o‘ting.</p>
+            </div>
+            <form id="regForm" novalidate>
+                <div class="form-group">
+                    <label for="regName">Ism va familiya *</label>
+                    <input type="text" id="regName" placeholder="Masalan: Azizbek Karimov">
+                    <small class="error-msg" id="errRegName"></small>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Telefon raqami *</label>
+                    <input type="tel" id="regPhone" placeholder="+998 90 123 45 67">
+                    <small class="error-msg" id="errRegPhone"></small>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email manzili *</label>
+                    <input type="email" id="regEmail" placeholder="example@mail.uz">
+                    <small class="error-msg" id="errRegEmail"></small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPass">Parol *</label>
+                        <input type="password" id="regPass" placeholder="Kamida 6 ta belgi">
+                        <small class="error-msg" id="errRegPass"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassConfirm">Parolni tasdiqlash *</label>
+                        <input type="password" id="regPassConfirm" placeholder="Parolni qayta kiriting">
+                        <small class="error-msg" id="errRegPassConfirm"></small>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Ro‘yxatdan o‘tish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Sotib olish (Buy / Order Modal) -->
+    <div class="modal-backdrop" id="buyModal">
+        <div class="modal-box glass-panel">
+            <button class="modal-close" data-close="buyModal">&times;</button>
+            <div class="modal-header">
+                <span class="section-tag">BUYURTMA RASMIYLASHTIRISH</span>
+                <h3>Avtomobil Sotib Olish</h3>
+            </div>
+            <div class="selected-car-summary" id="buyCarSummary">
+                <!-- JS orqali tanlangan mashina rasmi, nomi va narxi chiqadi -->
+            </div>
+            <form id="buyForm" novalidate>
+                <div class="form-group">
+                    <label for="buyerName">Xaridorning ism va familiyasi *</label>
+                    <input type="text" id="buyerName" placeholder="Ismingizni kiriting">
+                    <small class="error-msg" id="errBuyerName"></small>
+                </div>
+                <div class="form-group">
+                    <label for="buyerPhone">Telefon raqamingiz *</label>
+                    <input type="tel" id="buyerPhone" placeholder="+998 90 123 45 67">
+                    <small class="error-msg" id="errBuyerPhone"></small>
+                </div>
+                <div class="form-group">
+                    <label for="paymentType">To‘lov turi</label>
+                    <select id="paymentType">
+                        <option value="To'liq to'lov">To‘liq to‘lov (Naqd / Pul o‘tkazish)</option>
+                        <option value="Lizing (20% boshlang'ich)">Lizing (20% boshlang‘ich to‘lov)</option>
+                        <option value="Trade-In">Trade-In (Eski avtomobilni almashtirish)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Batafsil ma'lumot (Car Details Modal) -->
+    <div class="modal-backdrop" id="detailsModal">
+        <div class="modal-box modal-lg glass-panel">
+            <button class="modal-close" data-close="detailsModal">&times;</button>
+            <div id="detailsContent">
+                <!-- JS orqali batafsil ma'lumot yuklanadi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-body">
+            <h4 id="toastTitle">Muvaffaqiyatli!</h4>
+            <p id="toastMessage">Amal muvaffaqiyatli bajarildi.</p>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
+    
+
+
+
+
+</body>
+</html>
